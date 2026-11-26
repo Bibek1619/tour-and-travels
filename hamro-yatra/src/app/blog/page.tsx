@@ -8,7 +8,7 @@ import Footer from "@/components/footer";
 import { buildMetadata } from "@/lib/seo";
 import JsonLd from "@/components/json-ld";
 
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 
 export const metadata = buildMetadata({
   title: "Nepal Travel Blog – Trekking Guides, Winter Tours & Scorpio Rental Tips | Hamro Yatra",

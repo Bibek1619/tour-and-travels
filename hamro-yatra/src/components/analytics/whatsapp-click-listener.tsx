@@ -42,6 +42,30 @@ export default function WhatsappClickListener() {
 
         trackWhatsAppClick(label, href);
       }
+
+      // Check if user clicked on any blog post link
+      if (href.startsWith("/blog/") && href !== "/blog") {
+        const parts = href.split("?")[0].split("#")[0].split("/");
+        const slug = parts[2];
+        if (slug) {
+          try {
+            const payload = JSON.stringify({ slug });
+            if (navigator.sendBeacon) {
+              const blob = new Blob([payload], { type: "application/json" });
+              navigator.sendBeacon("/api/analytics/blog-view", blob);
+            } else {
+              fetch("/api/analytics/blog-view", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: payload,
+                keepalive: true,
+              }).catch(() => {});
+            }
+          } catch {
+            // Ignore analytics network issues
+          }
+        }
+      }
     };
 
     document.addEventListener("click", handleDocumentClick, { capture: true });

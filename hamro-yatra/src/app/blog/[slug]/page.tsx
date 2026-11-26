@@ -9,8 +9,9 @@ import { buildMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import JsonLd from "@/components/json-ld";
+import BlogViewTracker from "@/components/analytics/blog-view-tracker";
 
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 
 export async function generateStaticParams() {
   await connectDB();
@@ -181,6 +182,7 @@ export default async function BlogPostPage({
 
   return (
     <div>
+      <BlogViewTracker slug={slug} />
       <JsonLd data={articleJsonLd} />
       <JsonLd data={breadcrumbJsonLd} />
       <JsonLd data={organizationJsonLd} />
