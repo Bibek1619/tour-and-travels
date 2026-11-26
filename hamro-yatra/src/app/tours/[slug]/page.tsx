@@ -59,8 +59,12 @@ export async function generateMetadata({
 
 async function getTour(slug: string): Promise<Tour | null> {
   await connectDB();
+  const isMongoId = /^[0-9a-fA-F]{24}$/.test(slug);
   const tour = await TourPackage.findOne({
-    slug,
+    $or: [
+      { slug },
+      ...(isMongoId ? [{ _id: slug }] : []),
+    ],
     category: "tour",
     status: "published",
   }).lean();

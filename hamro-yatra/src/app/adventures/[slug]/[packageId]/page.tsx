@@ -13,6 +13,7 @@ import {
   Mail,
   Phone,
   Mountain,
+  Clock,
 } from "lucide-react";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
@@ -176,7 +177,7 @@ export default async function AdventurePackageDetailPage({
                 </div>
                 {pkg.duration && (
                   <div className="absolute right-5 top-5 inline-flex items-center gap-2 rounded-full bg-gray-900 px-4 py-2 text-sm font-medium text-white shadow-sm">
-                    <MessageCircle className="h-4 w-4" />
+                    <Clock className="h-4 w-4 text-orange-400" />
                     {pkg.duration}
                   </div>
                 )}
@@ -226,10 +227,11 @@ export default async function AdventurePackageDetailPage({
                     href={`https://wa.me/9779856006671?text=${whatsappMessage}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-gray-300 bg-white px-6 py-3 text-sm font-semibold text-gray-900 transition-colors hover:border-gray-900"
+                    data-whatsapp-label={`Adventure Chat: ${pkg.name}`}
+                    className="inline-flex flex-1 items-center justify-center gap-2.5 rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-white px-6 py-3.5 text-sm font-bold shadow-lg shadow-green-600/20 transition-all hover:scale-[1.02] active:scale-95 group"
                   >
-                    <MessageCircle className="h-4 w-4 text-green-600" />
-                    Chat on WhatsApp
+                    <MessageCircle className="h-5 w-5 fill-white/20 group-hover:scale-110 transition-transform" />
+                    <span>Chat on WhatsApp</span>
                   </a>
                 </div>
 
@@ -287,6 +289,28 @@ export default async function AdventurePackageDetailPage({
             )}
           </div>
         </div>
+      </div>
+
+      {/* Mobile Sticky Booking Bar */}
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-gray-200 px-4 py-3 flex items-center justify-between gap-3 shadow-2xl">
+        <div>
+          <p className="text-[10px] text-gray-500 uppercase tracking-wider font-semibold">
+            Starting from
+          </p>
+          <p className="text-base font-extrabold text-gray-900">
+            NPR {price.toLocaleString("en-IN")}
+          </p>
+        </div>
+        <a
+          href={`https://wa.me/9779856006671?text=${whatsappMessage}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-whatsapp-label={`Adventure Sticky Mobile: ${pkg.name}`}
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-white px-5 py-2.5 text-xs font-bold shadow-md shadow-green-600/25 active:scale-95 transition-all"
+        >
+          <MessageCircle className="w-4 h-4 fill-white/20" />
+          <span>Chat on WhatsApp</span>
+        </a>
       </div>
 
       <Footer />
