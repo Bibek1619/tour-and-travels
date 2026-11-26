@@ -44,7 +44,7 @@ const emptyForm: FormState = {
 };
 
 const inputClass =
-  "w-full px-4 py-2.5 border rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none bg-white text-sm";
+  "w-full px-4 py-2.5 border rounded-lg focus:ring-2 focus:ring-[#1D7447] focus:border-[#1D7447] outline-none bg-white text-sm";
 
 export default function VehicleBookingModal({
   mode,
@@ -155,7 +155,7 @@ export default function VehicleBookingModal({
               </p>
               <button
                 onClick={onClose}
-                className="w-full bg-orange-600 hover:bg-orange-700 text-white font-semibold py-3 rounded-lg transition-colors"
+                className="w-full bg-[#1D7447] hover:bg-[#145634] text-white font-semibold py-3 rounded-lg transition-colors cursor-pointer"
               >
                 Done
               </button>
@@ -177,7 +177,7 @@ export default function VehicleBookingModal({
 
               <div>
                 <label className="flex items-center gap-1 text-sm font-medium mb-1.5">
-                  <Users className="w-4 h-4 text-orange-600" />
+                  <Users className="w-4 h-4 text-[#1D7447]" />
                   No. of People -
                   <span className="text-red-600">*</span>
                 </label>
@@ -240,7 +240,7 @@ export default function VehicleBookingModal({
                   <div className="grid grid-cols-2 gap-3">
                     <div>
                       <label className="flex items-center gap-1 text-sm font-medium mb-1.5">
-                        <CalendarDays className="w-4 h-4 text-orange-600" />
+                        <CalendarDays className="w-4 h-4 text-[#1D7447]" />
                         Check In
                       </label>
                       <input
@@ -253,7 +253,7 @@ export default function VehicleBookingModal({
                     </div>
                     <div>
                       <label className="flex items-center gap-1 text-sm font-medium mb-1.5">
-                        <CalendarDays className="w-4 h-4 text-orange-600" />
+                        <CalendarDays className="w-4 h-4 text-[#1D7447]" />
                         Check Out
                       </label>
                       <input
@@ -301,7 +301,7 @@ export default function VehicleBookingModal({
               <button
                 type="submit"
                 disabled={status === "submitting"}
-                className="w-full inline-flex items-center justify-center gap-2 bg-orange-600 hover:bg-orange-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-semibold py-3.5 rounded-lg transition-colors"
+                className="w-full inline-flex items-center justify-center gap-2 bg-[#1D7447] hover:bg-[#145634] disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-semibold py-3.5 rounded-lg transition-colors cursor-pointer"
               >
                 {status === "submitting" ? (
                   <>

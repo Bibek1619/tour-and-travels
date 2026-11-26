@@ -65,9 +65,9 @@ export function ScorpioRouteHero({
           {route.highlights.map((highlight) => (
             <div
               key={highlight.label}
-              className="rounded-xl border border-orange-100 bg-orange-50/60 px-4 py-3"
+              className="rounded-xl border border-emerald-100 bg-emerald-50/50 px-4 py-3"
             >
-              <dt className="text-[10px] font-bold uppercase tracking-[0.15em] text-orange-700/80">
+              <dt className="text-[10px] font-bold uppercase tracking-[0.15em] text-emerald-800/80">
                 {highlight.label}
               </dt>
               <dd className="mt-1 text-sm font-semibold text-gray-800">
@@ -106,7 +106,7 @@ export function ScorpioRouteHero({
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-white px-3.5 py-1.5 text-sm font-semibold text-orange-700 transition-colors hover:bg-orange-600 hover:text-white"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-white px-3.5 py-1.5 text-sm font-semibold text-[#1D7447] transition-colors hover:bg-[#1D7447] hover:text-white"
                     >
                       {link.href.includes("trek") ? (
                         <RouteIcon className="h-4 w-4" />
@@ -122,7 +122,7 @@ export function ScorpioRouteHero({
           ) : null}
 
           <p className="mt-6 flex items-start gap-2 rounded-xl bg-gray-100 px-4 py-3 text-sm text-gray-600">
-            <Clock className="mt-0.5 h-4 w-4 shrink-0 text-orange-500" />
+            <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#1D7447]" />
             Distances and travel times are approximate and can vary with road
             and weather conditions, especially during the monsoon.
           </p>

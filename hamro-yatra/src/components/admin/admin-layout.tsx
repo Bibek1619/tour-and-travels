@@ -19,6 +19,8 @@ import {
   ClipboardList,
   CalendarCheck,
   LogOut,
+  MessageCircle,
+  BookOpen,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { authClient } from "@/lib/auth-client";
@@ -57,6 +59,8 @@ function AdminUserBox() {
 
 const navigation = [
   { name: "Dashboard", href: "/admin", icon: LayoutDashboard },
+  { name: "WhatsApp Clicks", href: "/admin/whatsapp", icon: MessageCircle },
+  { name: "Blog Posts", href: "/admin/blogs", icon: BookOpen },
   { name: "Tours", href: "/admin/tours", icon: Package },
   { name: "Treks", href: "/admin/treks", icon: Mountain },
   { name: "Vehicles", href: "/admin/vehicles", icon: Car },

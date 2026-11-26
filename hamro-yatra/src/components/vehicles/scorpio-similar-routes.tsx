@@ -39,7 +39,7 @@ export function ScorpioSimilarRoutes({
               />
             </div>
             <div className="flex-1 min-w-0">
-              <h4 className="text-sm font-semibold text-gray-800 line-clamp-2 group-hover:text-orange-600 transition-colors">
+              <h4 className="text-sm font-semibold text-gray-800 line-clamp-2 group-hover:text-[#1D7447] transition-colors">
                 {route.route}
               </h4>
               <p className="text-xs text-gray-500 mt-1">{route.meta}</p>

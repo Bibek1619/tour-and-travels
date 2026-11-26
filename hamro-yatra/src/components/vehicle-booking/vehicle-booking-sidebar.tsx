@@ -27,14 +27,14 @@ export default function VehicleBookingSidebar({
         <div className="p-5 space-y-2.5">
           <button
             onClick={() => setModal("booking")}
-            className="w-full inline-flex items-center justify-center gap-2 bg-orange-600 hover:bg-orange-700 text-white text-sm font-medium py-2.5 rounded-lg transition-colors"
+            className="w-full inline-flex items-center justify-center gap-2 bg-[#1D7447] hover:bg-[#145634] text-white text-sm font-medium py-2.5 rounded-lg transition-colors cursor-pointer shadow-md shadow-[#1D7447]/15"
           >
             <CalendarDays className="w-4 h-4" />
             Book Vehicle
           </button>
           <button
             onClick={() => setModal("enquiry")}
-            className="w-full inline-flex items-center justify-center gap-2 bg-orange-50 hover:bg-orange-100 text-orange-700 text-sm font-medium py-2.5 rounded-lg border border-orange-200 transition-colors"
+            className="w-full inline-flex items-center justify-center gap-2 bg-emerald-50 hover:bg-emerald-100 text-[#1D7447] text-sm font-medium py-2.5 rounded-lg border border-emerald-200 transition-colors cursor-pointer"
           >
             <Send className="w-4 h-4" />
             Make Enquiry
@@ -43,17 +43,17 @@ export default function VehicleBookingSidebar({
           <div className="space-y-2.5 text-sm pt-3 border-t border-gray-100">
             <a
               href="tel:+9779856006671"
-              className="flex items-center gap-2 text-gray-600 hover:text-orange-600"
+              className="flex items-center gap-2 text-gray-600 hover:text-[#1D7447] transition-colors"
             >
-              <Phone className="w-4 h-4 text-orange-500 shrink-0" />
+              <Phone className="w-4 h-4 text-[#1D7447] shrink-0" />
               +977 9856006671
             </a>
             <a
               href="mailto:hamroyatraadventure@gmail.com"
-              className="flex items-center gap-2 text-gray-600 hover:text-orange-600"
+              className="flex items-center gap-2 text-gray-600 hover:text-[#1D7447] transition-colors truncate"
             >
-              <Mail className="w-4 h-4 text-orange-500 shrink-0" />
-              hamroyatraadventure@gmail.com
+              <Mail className="w-4 h-4 text-[#1D7447] shrink-0" />
+              <span className="truncate">hamroyatraadventure@gmail.com</span>
             </a>
           </div>
         </div>

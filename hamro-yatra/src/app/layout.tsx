@@ -4,6 +4,7 @@ import "./globals.css";
 import { SITE_URL } from "@/lib/seo";
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
+import WhatsappClickListener from "@/components/analytics/whatsapp-click-listener";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -111,9 +112,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`h-full antialiased ${jakarta.variable} ${outfit.variable}`}
+      className={`h-full antialiased overflow-x-hidden ${jakarta.variable} ${outfit.variable}`}
     >
-      <body className="min-h-full flex flex-col bg-background text-foreground">
+      <body className="min-h-full flex flex-col bg-background text-foreground overflow-x-hidden w-full max-w-full">
+        <WhatsappClickListener />
         {children}
             <Analytics />
              <SpeedInsights />

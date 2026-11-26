@@ -22,7 +22,7 @@ export default function HireVehicleButton({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex items-center gap-1.5 text-sm font-semibold text-orange-600 bg-orange-50 hover:bg-orange-600 hover:text-white px-4 py-2 rounded-full transition-colors"
+        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1D7447] bg-emerald-50 hover:bg-[#1D7447] hover:text-white px-4 py-2 rounded-full transition-colors cursor-pointer border border-emerald-100"
       >
         Hire
         <ArrowRight className="w-4 h-4" />

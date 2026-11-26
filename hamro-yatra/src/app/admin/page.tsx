@@ -4,6 +4,8 @@ import { Vehicle } from "@/models/vehicle";
 import { Adventure } from "@/models/adventure";
 import { Enquiry } from "@/models/enquiry";
 import { Review } from "@/models/review";
+import { WhatsappClick } from "@/models/whatsappClick";
+import { Blog } from "@/models/blog";
 import AdminLayout from "@/components/admin/admin-layout";
 import {
   DollarSign,
@@ -15,6 +17,8 @@ import {
   Users,
   ArrowUpRight,
   Inbox,
+  MessageCircle,
+  BookOpen,
 } from "lucide-react";
 
 export const dynamic = "force-dynamic";
@@ -31,6 +35,8 @@ export default async function AdminDashboard() {
     newEnquiries,
     totalReviews,
     pendingReviews,
+    totalWhatsappClicks,
+    blogData,
   ] = await Promise.all([
     TourPackage.countDocuments({ category: "tour" }),
     TourPackage.countDocuments({ category: "trek" }),
@@ -40,7 +46,12 @@ export default async function AdminDashboard() {
     Enquiry.countDocuments({ status: "new" }),
     Review.countDocuments(),
     Review.countDocuments({ status: "pending" }),
+    WhatsappClick.countDocuments(),
+    Blog.aggregate([{ $group: { _id: null, totalViews: { $sum: "$views" }, count: { $sum: 1 } } }]),
   ]);
+
+  const totalBlogClicks = blogData[0]?.totalViews || 0;
+  const totalBlogs = blogData[0]?.count || 0;
 
   const statCards = [
     {
@@ -129,6 +140,18 @@ export default async function AdminDashboard() {
             </h2>
           </div>
           <div className="space-y-4 p-6">
+            <SummaryRow
+              icon={MessageCircle}
+              iconBg="bg-emerald-100 text-emerald-600"
+              label="WhatsApp Clicks"
+              value={totalWhatsappClicks}
+            />
+            <SummaryRow
+              icon={BookOpen}
+              iconBg="bg-blue-100 text-blue-600"
+              label="Blog Total Clicks"
+              value={totalBlogClicks}
+            />
             <SummaryRow
               icon={MapPin}
               iconBg="bg-violet-100 text-violet-600"

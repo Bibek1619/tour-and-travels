@@ -54,7 +54,7 @@ export function DestinationAccordion({
   }, []);
 
   return (
-    <section id="top-destinations" className="pt-16 md:pt-24 pb-0 bg-[#1D7447]">
+    <section id="signature-services" className="pt-16 md:pt-24 pb-0 bg-[#1D7447]">
       {/* Heading */}
       <div className="max-w-7xl mx-auto px-4">
         <div className="flex items-center gap-2.5 mb-3">

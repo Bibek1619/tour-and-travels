@@ -361,17 +361,17 @@ export default async function VehicleDetailPage({
         ])}
       />
       <Navbar />
-      <main className="min-h-screen bg-gray-50 pt-4 pb-8 px-4">
+      <main className="min-h-screen bg-[#F2F4F3]/70 pt-4 pb-8 px-4">
           <div className="max-w-7xl mx-auto">
           <div className="flex flex-wrap items-center gap-2 text-sm text-gray-500 mb-6">
-            <Link href="/" className="hover:text-orange-600">
+            <Link href="/" className="hover:text-[#1D7447] transition-colors">
               Home
             </Link>
             {scorpioRoute ? (
               <>
                 <Link
                   href="/vehicles/scorpio-rent-in-pokhara"
-                  className="hover:text-orange-600"
+                  className="hover:text-[#1D7447] transition-colors"
                 >
                   Scorpio Rent in Pokhara
                 </Link>

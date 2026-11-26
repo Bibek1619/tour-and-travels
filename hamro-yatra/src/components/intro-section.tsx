@@ -6,15 +6,12 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import type { ComponentType } from "react";
 import {
-  Users,
-  Award,
   Mountain,
   Compass,
   Heart,
   ArrowRight,
 } from "lucide-react";
 import type { IntroContent } from "@/lib/types";
-import CountUp from "@/components/count-up";
 
 const TypingText = ({
   texts,
@@ -88,10 +85,10 @@ const TypingText = ({
   ]);
 
   return (
-    <span className="bg-gradient-to-r from-orange-500 via-red-500 to-orange-600 bg-clip-text text-transparent">
+    <span className="bg-gradient-to-r from-[#1D7447] via-[#2E9B62] to-[#125835] bg-clip-text text-transparent">
       {displayed}
       {started && (
-        <span className="animate-pulse bg-gradient-to-r from-orange-500 to-red-500 bg-clip-text text-transparent">
+        <span className="animate-pulse text-[#1D7447]">
           |
         </span>
       )}
@@ -103,11 +100,6 @@ const iconMap: Record<string, ComponentType<{ className?: string }>> = {
   Mountain,
   Compass,
   Heart,
-};
-
-const statIconMap: Record<string, ComponentType<{ className?: string }>> = {
-  Users,
-  Award,
 };
 
 const KeywordHighlight = ({ text }: { text: string }) => {
@@ -139,14 +131,14 @@ export function IntroSection({ content }: { content: IntroContent }) {
     return (
       <>
         {parts[0]}
-        <span className="text-orange-600">{intro.welcomeHighlight}</span>
+        <span className="text-[#1D7447]">{intro.welcomeHighlight}</span>
         {parts[1]}
       </>
     );
   };
 
   return (
-    <section className="bg-gradient-to-b from-white via-orange-50/30 to-white py-20 px-4">
+    <section className="bg-[#F2F4F3] py-10 sm:py-14 md:py-16 px-4 overflow-hidden">
       <div className="max-w-7xl mx-auto">
         {/* Welcome Heading */}
         <motion.div
@@ -154,13 +146,17 @@ export function IntroSection({ content }: { content: IntroContent }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-7"
+          className="text-center mb-6 md:mb-8"
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+          <span className="text-[#1D7447] font-bold tracking-[0.25em] uppercase text-[11px] mb-2 block">
+            Authentic Nepal Journey
+          </span>
+
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-gray-900 mb-2 tracking-tight">
             {renderWelcomeTitle()}
           </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-orange-500 to-orange-600 mx-auto mb-6"></div>
-          <p className="relative text-xl font-semibold max-w-3xl mx-auto">
+          <div className="w-16 h-1 bg-[#1D7447] mx-auto mb-3 rounded-full" />
+          <p className="relative text-base sm:text-lg md:text-xl font-semibold max-w-3xl mx-auto text-gray-800">
             {/* Invisible placeholder reserves height for the longest text */}
             <span aria-hidden className="invisible select-none">
               {textsArr[0]}
@@ -175,70 +171,80 @@ export function IntroSection({ content }: { content: IntroContent }) {
         </motion.div>
 
         {/* Main Content Grid */}
-        <div className="grid lg:grid-cols-2 gap-12 items-start mb-4">
-          {/* Left Column - Rich Description */}
+        <div className="grid lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+          {/* Left Column - Clean Narrative on single background */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="space-y-6"
+            transition={{ duration: 0.6 }}
+            className="lg:col-span-7 flex flex-col justify-between py-1"
           >
-            <div className="space-y-5 text-lg leading-relaxed">
+            <div className="space-y-3.5 text-gray-700 text-base md:text-lg leading-relaxed">
               {intro.description1 && (
-                <p className="text-gray-700">
+                <p className="leading-relaxed">
                   <KeywordHighlight text={intro.description1} />
                 </p>
               )}
               {intro.description2 && (
-                <p className="text-gray-700">{intro.description2}</p>
+                <p className="leading-relaxed text-gray-600">
+                  {intro.description2}
+                </p>
               )}
               {intro.description3 && (
-                <p className="text-gray-700">{intro.description3}</p>
+                <p className="leading-relaxed text-gray-600">
+                  {intro.description3}
+                </p>
               )}
             </div>
 
-            <Link
-              href={intro.ctaLink}
-              className="inline-flex items-center gap-2 bg-gradient-to-r from-orange-600 to-orange-700 hover:from-orange-700 hover:to-orange-800 text-white px-8 py-4 rounded-xl font-semibold shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1"
-            >
-              {intro.ctaText}
-              <ArrowRight className="w-5 h-5" />
-            </Link>
+            <div className="pt-5 sm:pt-6">
+              <Link
+                href={intro.ctaLink}
+                className="inline-flex items-center gap-2.5 bg-[#1D7447] hover:bg-[#145634] text-white px-8 py-3.5 sm:py-4 rounded-full font-bold uppercase tracking-wider text-xs shadow-lg shadow-[#1D7447]/20 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]"
+              >
+                <span>{intro.ctaText}</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
           </motion.div>
 
           {/* Right Column - Image & Highlights */}
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="relative"
+            transition={{ duration: 0.6, delay: 0.15 }}
+            className="lg:col-span-5 relative flex flex-col h-full"
           >
-            {/* Image Card */}
-            <div className="relative rounded-2xl overflow-hidden shadow-2xl">
+            <div className="relative rounded-2xl md:rounded-3xl overflow-hidden shadow-xl h-full min-h-[320px] sm:min-h-[400px] flex flex-col justify-end">
               <Image
                 src={intro.image}
                 alt="Nepal Mountains - Trekking and Tours"
                 width={1600}
                 height={900}
-                className="w-full h-auto rounded-2xl object-cover"
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 hover:scale-105"
                 fetchPriority="high"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent" />
 
               {/* Overlay Content */}
-              <div className="absolute bottom-0 left-0 right-0 p-8 text-white">
-                <h3 className="text-3xl font-bold mb-4">{intro.whyChooseTitle}</h3>
-                <ul className="space-y-3">
+              <div className="relative z-10 p-5 sm:p-6 text-white">
+                <span className="text-emerald-400 text-[10px] font-bold uppercase tracking-[0.2em] block mb-1">
+                  Why Travelers Trust Us
+                </span>
+                <h3 className="text-xl sm:text-2xl font-serif font-bold mb-3 text-white">
+                  {intro.whyChooseTitle}
+                </h3>
+                <ul className="space-y-2">
                   {intro.highlights.map((highlight, index) => {
                     const IconComponent = iconMap[highlight.icon] || Mountain;
                     return (
-                      <li key={index} className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-full bg-orange-500 flex items-center justify-center flex-shrink-0">
-                          <IconComponent className="w-5 h-5" />
+                      <li key={index} className="flex items-center gap-2.5 bg-white/10 backdrop-blur-md px-3 py-2 rounded-xl border border-white/15">
+                        <div className="w-6 h-6 rounded-lg bg-[#1D7447] text-white flex items-center justify-center shrink-0 shadow-sm">
+                          <IconComponent className="w-3.5 h-3.5" />
                         </div>
-                        <span className="text-lg">{highlight.text}</span>
+                        <span className="text-xs sm:text-sm font-medium text-white">{highlight.text}</span>
                       </li>
                     );
                   })}
@@ -247,82 +253,6 @@ export function IntroSection({ content }: { content: IntroContent }) {
             </div>
           </motion.div>
         </div>
-
-        {/* Stats & Certifications Row */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-8"
-        >
-          {/* Dynamic Stats */}
-          {intro.stats.map((stat, index) => {
-            const StatIcon = statIconMap[stat.icon] || Users;
-            const iconColor = index % 2 === 0 ? "text-orange-600" : "text-green-600";
-            return (
-              <div
-                key={index}
-                className="flex flex-col items-center gap-2 md:flex-row md:items-center md:gap-4 md:p-6 md:bg-white md:rounded-2xl md:shadow-lg md:hover:shadow-xl md:transition-all md:duration-300 md:transform md:hover:-translate-y-1"
-              >
-                <div className="md:bg-orange-100 md:p-4 md:rounded-xl">
-                  <StatIcon className={`w-8 h-8 md:w-10 md:h-10 ${iconColor}`} />
-                </div>
-                <div className="text-center md:text-left">
-                  <p className="text-2xl md:text-3xl font-bold text-gray-900">
-                    <CountUp value={stat.value} />
-                  </p>
-                  <p className="text-xs md:text-base text-gray-600 font-medium">{stat.label}</p>
-                </div>
-              </div>
-            );
-          })}
-
-          {/* Affiliations */}
-          <div className="col-span-2 md:col-span-1 flex flex-col justify-center items-center md:p-6 md:bg-white md:rounded-2xl md:shadow-lg py-4">
-            <p className="text-xs md:text-sm text-gray-600 font-semibold mb-3 uppercase tracking-wider">
-              Certified &amp; Affiliated
-            </p>
-            <div className="flex items-center justify-center gap-4 flex-wrap">
-              <div className="relative h-10 w-16 md:h-14 md:w-20">
-                <Image
-                  src="/nepal-tourism-board.png"
-                  alt="Nepal Tourism Board Certified"
-                  fill
-                  sizes="80px"
-                  className="object-contain opacity-75 hover:opacity-100 transition-opacity"
-                  onError={(e) => {
-                    e.currentTarget.closest("div")?.classList.add("hidden");
-                  }}
-                />
-              </div>
-              <div className="relative h-10 w-16 md:h-14 md:w-20">
-                <Image
-                  src="/taan.png"
-                  alt="TAAN Member"
-                  fill
-                  sizes="80px"
-                  className="object-contain opacity-75 hover:opacity-100 transition-opacity"
-                  onError={(e) => {
-                    e.currentTarget.closest("div")?.classList.add("hidden");
-                  }}
-                />
-              </div>
-              <div className="relative h-10 w-16 md:h-14 md:w-20">
-                <Image
-                  src="/nma.png"
-                  alt="Nepal Mountaineering Association"
-                  fill
-                  sizes="80px"
-                  className="object-contain opacity-75 hover:opacity-100 transition-opacity"
-                  onError={(e) => {
-                    e.currentTarget.closest("div")?.classList.add("hidden");
-                  }}
-                />
-              </div>
-            </div>
-          </div>
-        </motion.div>
       </div>
     </section>
   );

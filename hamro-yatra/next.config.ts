@@ -15,7 +15,17 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },
       { protocol: "https", hostname: "res.cloudinary.com" },
+      { protocol: "https", hostname: "upload.wikimedia.org" },
     ],
+  },
+  async redirects() {
+    return [
+      {
+        source: "/explore",
+        destination: "/tours",
+        permanent: false,
+      },
+    ];
   },
 };
 

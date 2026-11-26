@@ -2,7 +2,7 @@ import { connectDB } from "@/lib/db";
 import { Blog } from "@/models/blog";
 import Link from "next/link";
 import Image from "next/image";
-import { Calendar, Clock, Eye, ArrowLeft, Tag } from "lucide-react";
+import { Calendar, Clock, ArrowLeft, Tag } from "lucide-react";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import { buildMetadata } from "@/lib/seo";
@@ -30,16 +30,35 @@ export async function generateMetadata({
   if (!blog) return {};
 
   // Enhanced SEO description with keywords
-  const seoDescription = blog.excerpt.length > 155 
-    ? blog.excerpt.substring(0, 155) + "..." 
-    : blog.excerpt;
+  const seoDescription =
+    blog.excerpt.length > 155
+      ? blog.excerpt.substring(0, 155) + "..."
+      : blog.excerpt;
+
+  const defaultKeywords = [
+    "Nepal travel blog",
+    "Nepal travel guide 2026",
+    "Himalayan trekking tips",
+    "Hamro Yatra Adventure",
+    "Nepal tour guide",
+  ];
+  const postKeywords = Array.from(
+    new Set([
+      ...(blog.tags || []),
+      ...(blog.slug.includes("manang") || (blog.tags || []).some((t: string) => t.toLowerCase().includes("manang"))
+        ? ["winter tour in Manang", "winter tour in manage", "Manang winter tour", "Scorpio hire Pokhara to Manang"]
+        : []),
+      ...defaultKeywords,
+    ])
+  );
 
   return buildMetadata({
-    title: `${blog.title} | Hamro Yatra Nepal Travel Blog`,
+    title: `${blog.title} | Hamro Yatra Travel Blog`,
     description: seoDescription,
     path: `/blog/${slug}`,
-    keywords: blog.tags,
-    images: [blog.featuredImage],
+    keywords: postKeywords,
+    images: blog.featuredImage ? [blog.featuredImage] : undefined,
+    category: blog.category,
     article: {
       publishedTime: new Date(blog.createdAt).toISOString(),
       modifiedTime: new Date(blog.updatedAt).toISOString(),
@@ -166,77 +185,74 @@ export default async function BlogPostPage({
       <JsonLd data={breadcrumbJsonLd} />
       <JsonLd data={organizationJsonLd} />
       <Navbar />
-      <main className="min-h-screen bg-gray-50">
+      <main className="min-h-screen bg-[#F2F4F3]">
         {/* Article Content */}
-        <article className="pt-4 pb-16" itemScope itemType="https://schema.org/BlogPosting">
-          <div className="max-w-4xl mx-auto px-4">
+        <article className="pt-6 pb-16" itemScope itemType="https://schema.org/BlogPosting">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6">
             {/* Breadcrumb */}
-            <nav className="flex items-center gap-2 text-sm text-gray-500 mb-6" aria-label="Breadcrumb">
-              <Link href="/" className="hover:text-orange-600">
+            <nav className="flex items-center gap-2 text-xs sm:text-sm text-gray-500 mb-6" aria-label="Breadcrumb">
+              <Link href="/" className="hover:text-[#1D7447] transition-colors">
                 Home
               </Link>
               <span>/</span>
-              <Link href="/blog" className="hover:text-orange-600">
+              <Link href="/blog" className="hover:text-[#1D7447] transition-colors">
                 Blog
               </Link>
               <span>/</span>
-              <span className="text-gray-800">{blog.category}</span>
+              <span className="text-gray-800 font-medium">{blog.category}</span>
             </nav>
 
-            {/* Hero Image */}
-            <div className="relative h-[400px] rounded-2xl overflow-hidden mb-8">
-              <Image
-                src={blog.featuredImage}
-                alt={blog.title}
-                fill
-                priority
-                className="object-cover"
-                quality={90}
-                itemProp="image"
-              />
-            </div>
-
-            {/* Category & Meta */}
-            <div className="flex flex-wrap items-center gap-4 mb-6">
-              <span className="bg-orange-100 text-orange-700 text-sm font-medium px-4 py-1.5 rounded-full" itemProp="articleSection">
-                {blog.category}
-              </span>
-              <time className="flex items-center gap-1 text-sm text-gray-500" dateTime={blog.createdAt} itemProp="datePublished">
-                <Calendar className="w-4 h-4" />
-                {new Date(blog.createdAt).toLocaleDateString("en-US", {
-                  year: "numeric",
-                  month: "short",
-                  day: "numeric",
-                })}
-              </time>
-              <div className="flex items-center gap-1 text-sm text-gray-500">
-                <Clock className="w-4 h-4" />
-                <span itemProp="timeRequired" content={`PT${blog.readTime}M`}>{blog.readTime} min</span>
+            <div className="bg-[#FDFDFD] border border-gray-200/80 rounded-3xl p-6 sm:p-10 md:p-12 shadow-sm">
+              {/* Hero Image */}
+              <div className="relative h-[280px] sm:h-[400px] md:h-[450px] rounded-2xl overflow-hidden mb-8 shadow-sm">
+                <Image
+                  src={blog.featuredImage}
+                  alt={blog.title}
+                  fill
+                  priority
+                  className="object-cover"
+                  quality={90}
+                  itemProp="image"
+                />
               </div>
-              <div className="flex items-center gap-1 text-sm text-gray-500">
-                <Eye className="w-4 h-4" />
-                {blog.views} views
+
+              {/* Category & Meta */}
+              <div className="flex flex-wrap items-center gap-3 sm:gap-4 mb-6">
+                <span className="bg-emerald-50 border border-emerald-100 text-[#1D7447] text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full" itemProp="articleSection">
+                  {blog.category}
+                </span>
+                <time className="flex items-center gap-1.5 text-xs sm:text-sm text-gray-500 font-light" dateTime={blog.createdAt} itemProp="datePublished">
+                  <Calendar className="w-3.5 h-3.5 text-[#1D7447]" />
+                  {new Date(blog.createdAt).toLocaleDateString("en-US", {
+                    year: "numeric",
+                    month: "short",
+                    day: "numeric",
+                  })}
+                </time>
+                <div className="flex items-center gap-1.5 text-xs sm:text-sm text-gray-500 font-light">
+                  <Clock className="w-3.5 h-3.5 text-[#1D7447]" />
+                  <span itemProp="timeRequired" content={`PT${blog.readTime}M`}>{blog.readTime} min read</span>
+                </div>
               </div>
-            </div>
 
-            {/* Title */}
-            <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4 leading-tight" itemProp="headline">
-              {blog.title}
-            </h1>
+              {/* Title */}
+              <h1 className="text-2xl sm:text-3xl md:text-4xl font-serif font-bold text-gray-900 mb-4 leading-tight tracking-tight" itemProp="headline">
+                {blog.title}
+              </h1>
 
-            {/* Author */}
-            <p className="text-gray-600 mb-8" itemProp="author" itemScope itemType="https://schema.org/Person">
-              By <span itemProp="name">{blog.author.name}</span>
-            </p>
-
-            {/* Excerpt */}
-            {blog.excerpt && (
-              <p className="text-lg text-gray-700 leading-relaxed mb-8 pb-8 border-b" itemProp="description">
-                {blog.excerpt}
+              {/* Author */}
+              <p className="text-xs sm:text-sm text-gray-500 mb-8 font-light" itemProp="author" itemScope itemType="https://schema.org/Person">
+                By <span itemProp="name" className="font-semibold text-gray-800">{blog.author.name}</span>
               </p>
-            )}
 
-            {/* Content */}
+              {/* Excerpt */}
+              {blog.excerpt && (
+                <p className="text-base sm:text-lg text-gray-700 leading-relaxed mb-8 pb-8 border-b border-gray-150 font-light italic" itemProp="description">
+                  &ldquo;{blog.excerpt}&rdquo;
+                </p>
+              )}
+
+              {/* Content */}
             <div className="prose-custom space-y-6 text-gray-700 leading-relaxed" itemProp="articleBody">
               {blog.content.split("\n").map((paragraph: string, idx: number) => {
                 // H1
@@ -410,20 +426,24 @@ export default async function BlogPostPage({
             <div className="mt-12">
               <Link
                 href="/blog"
-                className="inline-flex items-center gap-2 text-orange-600 hover:text-orange-700 font-medium transition-colors"
+                className="inline-flex items-center gap-2 text-[#1D7447] hover:underline font-semibold text-sm transition-colors"
               >
                 <ArrowLeft className="w-4 h-4" />
                 Back to All Articles
               </Link>
+            </div>
             </div>
           </div>
         </article>
 
         {/* Related Posts */}
         {relatedBlogs.length > 0 && (
-          <section className="py-16 bg-white border-t">
-            <div className="max-w-7xl mx-auto px-4">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-8">
+          <section className="py-12 md:py-16 bg-[#FDFDFD] border-t border-gray-200/60">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6">
+              <span className="text-[#1D7447] font-bold tracking-[0.3em] uppercase text-[10px] mb-2 block">
+                More Stories
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-serif font-bold text-gray-900 mb-8">
                 Related Articles
               </h2>
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -431,7 +451,7 @@ export default async function BlogPostPage({
                   <Link
                     key={post._id}
                     href={`/blog/${post.slug}`}
-                    className="block group bg-white rounded-xl overflow-hidden border hover:shadow-lg transition-all duration-300"
+                    className="block group bg-[#F2F4F3]/60 rounded-2xl md:rounded-3xl overflow-hidden border border-gray-200/60 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
                   >
                     <div className="relative h-48 overflow-hidden">
                       <Image
@@ -441,21 +461,21 @@ export default async function BlogPostPage({
                         className="object-cover group-hover:scale-105 transition-transform duration-500"
                       />
                     </div>
-                    <div className="p-6">
-                      <span className="text-xs text-orange-600 font-medium">
-                        {post.category}
-                      </span>
-                      <h3 className="text-lg font-bold text-gray-800 mt-2 mb-2 line-clamp-2 group-hover:text-orange-600 transition-colors">
-                        {post.title}
-                      </h3>
-                      <p className="text-gray-600 text-sm line-clamp-2 mb-3">
-                        {post.excerpt}
-                      </p>
-                      <div className="flex items-center gap-3 text-xs text-gray-500">
-                        <span className="flex items-center gap-1">
-                          <Clock className="w-3 h-3" />
-                          {post.readTime}m
+                    <div className="p-5 sm:p-6 flex flex-col flex-1 justify-between">
+                      <div>
+                        <span className="text-xs text-[#1D7447] font-bold uppercase tracking-wider">
+                          {post.category}
                         </span>
+                        <h3 className="text-lg font-serif font-bold text-gray-800 mt-2 mb-2 line-clamp-2 group-hover:text-[#1D7447] transition-colors leading-snug">
+                          {post.title}
+                        </h3>
+                        <p className="text-gray-600 text-xs sm:text-sm line-clamp-2 mb-3 font-light leading-relaxed">
+                          {post.excerpt}
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-2 text-xs text-gray-500 pt-3 border-t border-gray-200/60 mt-2 font-light">
+                        <Clock className="w-3.5 h-3.5 text-[#1D7447]" />
+                        <span>{post.readTime} min read</span>
                         <span>·</span>
                         <span>
                           {new Date(post.createdAt).toLocaleDateString("en-US", {

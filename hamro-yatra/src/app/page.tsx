@@ -19,6 +19,8 @@ import DestinationsSection from "@/components/destinations-section";
 import TestimonialsSection from "@/components/testimonials-section";
 import Whyus from "@/components/whyus";
 import FaqSection from "@/components/faq-section";
+import TopDestinations from "@/components/top-destinations";
+import HeritageGallery from "@/components/heritage-gallery";
 import Footer from "@/components/footer";
 import Section from "@/components/section";
 import JsonLd from "@/components/json-ld";
@@ -121,7 +123,7 @@ export default async function Home() {
   const homeSections = homePageContent.sections;
 
   return (
-    <div>
+    <div className="w-full max-w-full overflow-x-hidden">
       <JsonLd
         data={travelAgencyJsonLd({
           rating: reviewStats.avgRating,
@@ -137,12 +139,7 @@ export default async function Home() {
         <IntroSection content={content.intro} />
       </Section>
 
-      <Section>
-        <BestTrip
-          content={homeSections.bestTrip}
-          tour={featuredTour as Tour | null}
-        />
-      </Section>
+      <TopDestinations />
 
       <Section>
         <DestinationsSection
@@ -152,15 +149,14 @@ export default async function Home() {
       </Section>
 
       <Section>
-        <DestinationAccordion />
-      </Section>
-
-      <Section>
         <BestSellingPackages
           tours={bestSellingTours}
           content={homeSections.bestSelling}
         />
       </Section>
+
+      <HeritageGallery />
+
       <Section>
         <TestimonialsSection
           reviews={featuredReviews}

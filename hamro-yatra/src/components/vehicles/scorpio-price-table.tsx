@@ -107,7 +107,7 @@ export function ScorpioPriceTable({ rows }: { rows: PriceRow[] }) {
               {rows.map((row) => (
                 <tr
                   key={row.route}
-                  className="bg-white transition-colors hover:bg-orange-50/40"
+                  className="bg-white transition-colors hover:bg-emerald-50/30"
                 >
                   <td className="border border-gray-300 px-3 py-3 text-sm font-medium text-gray-800">
                     {row.route}
@@ -137,7 +137,7 @@ export function ScorpioPriceTable({ rows }: { rows: PriceRow[] }) {
             aria-label="Scroll price table left"
             onClick={() => scrollTable(-1)}
             disabled={!state.canScrollLeft}
-            className="absolute left-1 top-1/2 -translate-y-1/2 z-10 bg-white rounded-full shadow-lg p-2 text-orange-600 hover:bg-orange-600 hover:text-white transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-40"
+            className="absolute left-1 top-1/2 -translate-y-1/2 z-10 bg-white rounded-full shadow-lg p-2 text-[#1D7447] hover:bg-[#1D7447] hover:text-white transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-40"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
@@ -148,7 +148,7 @@ export function ScorpioPriceTable({ rows }: { rows: PriceRow[] }) {
             aria-label="Scroll price table right"
             onClick={() => scrollTable(1)}
             disabled={!state.canScrollRight}
-            className="absolute right-1 top-1/2 -translate-y-1/2 z-10 bg-white rounded-full shadow-lg p-2 text-orange-600 hover:bg-orange-600 hover:text-white transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-40"
+            className="absolute right-1 top-1/2 -translate-y-1/2 z-10 bg-white rounded-full shadow-lg p-2 text-[#1D7447] hover:bg-[#1D7447] hover:text-white transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-40"
           >
             <ChevronRight className="w-5 h-5" />
           </button>
@@ -160,7 +160,7 @@ export function ScorpioPriceTable({ rows }: { rows: PriceRow[] }) {
             type="button"
             aria-label="Scroll price table down"
             onClick={scrollDown}
-            className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-sm font-medium text-orange-600 shadow-lg ring-1 ring-gray-200 transition hover:bg-orange-600 hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-sm font-medium text-[#1D7447] shadow-lg ring-1 ring-gray-200 transition hover:bg-[#1D7447] hover:text-white"
           >
             <ChevronDown className="w-4 h-4" />
             More Routes

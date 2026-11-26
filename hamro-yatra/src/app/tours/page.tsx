@@ -61,10 +61,10 @@ export default async function TourPackagesPage() {
         ])}
       />
       <Navbar />
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-[#F2F4F3]">
         <main>
           {/* Hero Section */}
-          <section className="relative h-[400px] overflow-hidden bg-gray-900">
+          <section className="relative h-[380px] md:h-[420px] overflow-hidden bg-[#1A2B23]">
             <Image
               src={getHeroImage(hero.image)}
               alt={hero.title}
@@ -72,27 +72,33 @@ export default async function TourPackagesPage() {
               priority
               sizes="100vw"
               quality={85}
-              className="object-cover"
+              className="object-cover opacity-60"
             />
-            <div className="absolute inset-0 bg-black/50 z-[1]" />
-            <div className="relative z-10 flex h-full flex-col items-center justify-center text-center px-4">
-              <h1 className="text-5xl md:text-6xl font-bold text-white mb-4">
+            <div className="absolute inset-0 bg-gradient-to-t from-[#1A2B23] via-black/40 to-black/60 z-[1]" />
+            <div className="relative z-10 flex h-full flex-col items-center justify-center text-center px-4 max-w-4xl mx-auto">
+              <span className="text-emerald-400 font-bold tracking-[0.3em] uppercase text-[10px] sm:text-xs mb-3 bg-white/10 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/15">
+                Curated Experiences • 26+ Years Experience
+              </span>
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-white mb-3 tracking-tight drop-shadow-sm">
                 {hero.title}
               </h1>
-              <p className="text-xl text-white/90 max-w-2xl">
+              <p className="text-sm sm:text-base md:text-lg text-gray-200 max-w-2xl font-light leading-relaxed">
                 {hero.subtitle}
               </p>
             </div>
           </section>
 
           {/* Tours Section */}
-          <section className="py-16">
-            <div className="max-w-7xl mx-auto px-4">
-              <div className="text-center mb-12">
-                <h2 className="text-3xl font-bold text-gray-800 mb-4">
+          <section className="py-12 md:py-16">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6">
+              <div className="text-center mb-10 md:mb-14">
+                <span className="text-[#1D7447] font-bold tracking-[0.3em] uppercase text-[10px] mb-2 block">
+                  Tailored Itineraries
+                </span>
+                <h2 className="text-3xl md:text-4xl font-serif font-bold text-gray-900 mb-3 tracking-tight">
                   {section.title}
                 </h2>
-                <p className="text-gray-600 max-w-2xl mx-auto">
+                <p className="text-gray-600 text-sm sm:text-base max-w-2xl mx-auto font-light">
                   {section.subtitle}
                 </p>
               </div>
@@ -101,15 +107,18 @@ export default async function TourPackagesPage() {
           </section>
 
           {/* Customize Tour CTA Section */}
-          <section className="py-16 bg-gradient-to-r from-orange-50 to-blue-50">
-            <div className="max-w-7xl mx-auto px-4">
-              <div className="bg-white rounded-2xl shadow-xl p-8 md:p-12">
+          <section className="py-12 md:py-16">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6">
+              <div className="bg-[#FDFDFD] border border-gray-200/80 rounded-3xl shadow-xl p-6 sm:p-10 md:p-12">
                 <div className="grid md:grid-cols-2 gap-8 items-center">
                   <div>
-                    <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+                    <span className="text-[#1D7447] font-bold tracking-[0.3em] uppercase text-[10px] mb-2 block">
+                      Custom Travel Planning
+                    </span>
+                    <h2 className="text-3xl md:text-4xl font-serif font-bold text-gray-900 mb-4 tracking-tight">
                       {customize.title}
                     </h2>
-                    <p className="text-gray-600 mb-6 text-lg">
+                    <p className="text-gray-600 mb-6 text-sm sm:text-base leading-relaxed font-light">
                       {customize.paragraph}
                     </p>
                     <ul className="space-y-3 mb-8">
@@ -119,37 +128,37 @@ export default async function TourPackagesPage() {
                         return (
                           <li
                             key={index}
-                            className="flex items-center gap-3 text-gray-700"
+                            className="flex items-center gap-3 text-gray-700 text-sm sm:text-base"
                           >
-                            <div className="w-6 h-6 rounded-full bg-orange-100 flex items-center justify-center flex-shrink-0">
-                              <PointIcon className="w-4 h-4 text-orange-600" />
+                            <div className="w-7 h-7 rounded-full bg-emerald-50 border border-emerald-100 flex items-center justify-center flex-shrink-0 text-[#1D7447]">
+                              <PointIcon className="w-4 h-4" />
                             </div>
-                            <span>{point.text}</span>
+                            <span className="font-medium text-gray-800">{point.text}</span>
                           </li>
                         );
                       })}
                     </ul>
-                    <div className="flex flex-col sm:flex-row gap-4">
+                    <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
                       <a
                         href={customize.primaryLink}
-                        className="inline-flex items-center justify-center gap-2 bg-orange-600 hover:bg-orange-700 text-white px-8 py-4 rounded-lg font-semibold text-lg transition-colors shadow-lg hover:shadow-xl"
+                        className="inline-flex items-center justify-center gap-2 bg-[#1D7447] hover:bg-[#165a36] text-white px-7 py-3.5 rounded-xl font-bold text-sm tracking-wide transition-all shadow-md hover:shadow-lg cursor-pointer"
                       >
-                        <MessageSquare className="w-5 h-5" />
+                        <MessageSquare className="w-4 h-4" />
                         {customize.primaryText}
                       </a>
                       <a
                         href={customize.secondaryLink}
-                        className="inline-flex items-center justify-center gap-2 bg-white hover:bg-gray-50 text-gray-800 px-8 py-4 rounded-lg font-semibold text-lg border-2 border-gray-300 transition-colors"
+                        className="inline-flex items-center justify-center gap-2 bg-white hover:bg-gray-50 text-gray-800 px-7 py-3.5 rounded-xl font-bold text-sm tracking-wide border border-gray-300 transition-all shadow-sm cursor-pointer"
                       >
-                        <Phone className="w-5 h-5" />
+                        <Phone className="w-4 h-4 text-[#1D7447]" />
                         {customize.secondaryText}
                       </a>
                     </div>
                   </div>
                   <div className="relative">
-                    <div className="rounded-xl overflow-hidden shadow-lg">
+                    <div className="rounded-2xl overflow-hidden shadow-lg border border-gray-100">
                       <video
-                        className="w-full h-[400px] object-cover"
+                        className="w-full h-[360px] md:h-[400px] object-cover"
                         autoPlay
                         loop
                         muted
@@ -158,17 +167,17 @@ export default async function TourPackagesPage() {
                         <source src={customize.videoSrc} type="video/mp4" />
                       </video>
                     </div>
-                    <div className="absolute bottom-4 right-4 bg-white/95 backdrop-blur-sm rounded-lg p-4 shadow-xl">
-                      <p className="text-sm text-gray-600 mb-2">
+                    <div className="absolute bottom-4 right-4 bg-[#FDFDFD]/95 backdrop-blur-md rounded-2xl p-4 shadow-xl border border-gray-100 max-w-[260px]">
+                      <p className="text-xs text-gray-500 mb-2 font-light">
                         {customize.helpText}
                       </p>
-                      <div className="flex items-center gap-2 text-orange-600 font-semibold">
-                        <Mail className="w-4 h-4" />
-                        <span className="text-sm">{customize.email}</span>
+                      <div className="flex items-center gap-2 text-[#1D7447] font-semibold text-xs">
+                        <Mail className="w-3.5 h-3.5 shrink-0" />
+                        <span className="truncate">{customize.email}</span>
                       </div>
-                      <div className="flex items-center gap-2 text-orange-600 font-semibold mt-1">
-                        <Phone className="w-4 h-4" />
-                        <span className="text-sm">{customize.phone}</span>
+                      <div className="flex items-center gap-2 text-[#1D7447] font-semibold text-xs mt-1">
+                        <Phone className="w-3.5 h-3.5 shrink-0" />
+                        <span>{customize.phone}</span>
                       </div>
                     </div>
                   </div>

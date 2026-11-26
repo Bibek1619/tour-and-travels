@@ -89,7 +89,7 @@ export function ScorpioDestinationCards({
               aria-label={`${destination.title} scorpio hire in Pokhara`}
               className="w-[280px] shrink-0 snap-start sm:w-[320px]"
             >
-              <article className="group h-full overflow-hidden rounded-2xl border border-gray-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-orange-200 hover:shadow-xl">
+              <article className="group h-full overflow-hidden rounded-2xl border border-gray-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-emerald-200 hover:shadow-xl">
               <div className="relative m-3 h-52 overflow-hidden rounded-xl bg-gray-100 sm:h-56">
                 <Image
                   src={destination.image}
@@ -105,15 +105,15 @@ export function ScorpioDestinationCards({
                 <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400">
                   From Pokhara
                 </p>
-                <h3 className="mt-2 text-xl font-bold text-gray-900 transition-colors group-hover:text-orange-600">
+                <h3 className="mt-2 text-xl font-bold text-gray-900 transition-colors group-hover:text-[#1D7447]">
                   {destination.title}
                 </h3>
                 <div className="mt-5 flex items-center justify-between gap-3 border-t border-gray-100 pt-4 text-xs font-semibold text-gray-500">
                   <span className="flex items-center gap-1.5">
-                    <MapPin className="h-3.5 w-3.5 text-orange-500" />
+                    <MapPin className="h-3.5 w-3.5 text-[#1D7447]" />
                     {destination.meta}
                   </span>
-<span className="shrink-0 rounded-full bg-orange-50 px-2.5 py-1 text-orange-700">
+<span className="shrink-0 rounded-full bg-emerald-50 border border-emerald-100 px-2.5 py-1 text-emerald-800">
                     View Route
 </span>
                 </div>
@@ -130,7 +130,7 @@ export function ScorpioDestinationCards({
               aria-label="Scroll destinations left"
               onClick={() => scrollCards(-1)}
               disabled={!state.canScrollLeft}
-              className="absolute left-3 top-1/2 z-10 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-gray-200 bg-white text-orange-600 shadow-lg transition hover:border-orange-300 hover:bg-orange-600 hover:text-white disabled:pointer-events-none disabled:opacity-0 md:flex"
+              className="absolute left-3 top-1/2 z-10 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-gray-200 bg-white text-[#1D7447] shadow-lg transition hover:border-emerald-300 hover:bg-[#1D7447] hover:text-white disabled:pointer-events-none disabled:opacity-0 md:flex"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -139,7 +139,7 @@ export function ScorpioDestinationCards({
               aria-label="Scroll destinations right"
               onClick={() => scrollCards(1)}
               disabled={!state.canScrollRight}
-              className="absolute right-3 top-1/2 z-10 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-gray-200 bg-white text-orange-600 shadow-lg transition hover:border-orange-300 hover:bg-orange-600 hover:text-white disabled:pointer-events-none disabled:opacity-0 md:flex"
+              className="absolute right-3 top-1/2 z-10 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-gray-200 bg-white text-[#1D7447] shadow-lg transition hover:border-emerald-300 hover:bg-[#1D7447] hover:text-white disabled:pointer-events-none disabled:opacity-0 md:flex"
             >
               <ChevronRight className="h-5 w-5" />
             </button>

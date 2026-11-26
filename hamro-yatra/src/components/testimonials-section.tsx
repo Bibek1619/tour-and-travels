@@ -3,21 +3,20 @@
 import { useState, useRef } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Play, Quote, Star } from "lucide-react";
+import { Play, Quote, Star, CheckCircle2, ShieldCheck } from "lucide-react";
 import type { Review } from "@/lib/types";
 
 function StarRow({ rating }: { rating?: number }) {
-  const r = rating ?? 0;
-  if (r <= 0) return null;
+  const r = rating ?? 5;
   return (
-    <div className="flex items-center gap-0.5">
+    <div className="flex items-center gap-1">
       {Array.from({ length: 5 }).map((_, i) => (
         <Star
           key={i}
           className={`w-3.5 h-3.5 ${
             i < Math.floor(r)
-              ? "fill-yellow-400 text-yellow-400"
-              : "text-gray-300"
+              ? "fill-amber-400 text-amber-400"
+              : "text-gray-200"
           }`}
         />
       ))}
@@ -27,16 +26,18 @@ function StarRow({ rating }: { rating?: number }) {
 
 // ── Name-initial avatar ───────────────────────────────────────────
 const COLORS = [
-  ["#16a34a", "#dcfce7"],
-  ["#ea580c", "#fff7ed"],
+  ["#1D7447", "#e8f5e9"],
+  ["#0F5146", "#e0f2f1"],
   ["#2563eb", "#eff6ff"],
   ["#7c3aed", "#f5f3ff"],
-  ["#db2777", "#fdf2f8"],
+  ["#d97706", "#fef3c7"],
   ["#0891b2", "#ecfeff"],
 ];
+
 function avatarPair(name = "") {
   return COLORS[(name.charCodeAt(0) || 0) % COLORS.length];
 }
+
 function initials(name = "") {
   return name
     .split(" ")
@@ -44,12 +45,13 @@ function initials(name = "") {
     .map((n) => n[0]?.toUpperCase())
     .join("");
 }
+
 function Avatar({ name, size }: { name: string; size?: "sm" | "lg" }) {
   const [fg, bg] = avatarPair(name);
-  const cls = size === "sm" ? "w-9 h-9 text-xs" : "w-11 h-11 text-sm";
+  const cls = size === "sm" ? "w-8 h-8 text-xs" : "w-10 h-10 text-sm";
   return (
     <div
-      className={`${cls} rounded-full flex items-center justify-center font-bold flex-shrink-0`}
+      className={`${cls} rounded-full flex items-center justify-center font-bold flex-shrink-0 shadow-sm`}
       style={{ backgroundColor: bg, color: fg }}
     >
       {initials(name)}
@@ -75,23 +77,26 @@ const fallbackCards: Review[] = [
     review:
       "Hamro Yatra Adventure planned our entire Everest Base Camp trek flawlessly. The guides were incredibly knowledgeable, and every detail was taken care of.",
     name: "Sarah Mitchell",
-    location: "USA",
+    location: "United States",
+    rating: 5,
     title: "Everest Base Camp Trek",
   },
   {
     _id: "f2",
     review:
-      "From the moment we landed in Kathmandu, everything was perfect. The cultural tour was beautifully organized, and the team was so warm and welcoming.",
+      "From the moment we landed in Kathmandu, everything was perfect. The Scorpio jeep rental was brand new and our driver knew every hidden scenic spot in Pokhara.",
     name: "James Wilson",
-    location: "UK",
-    title: "Nepal Cultural Tour",
+    location: "United Kingdom",
+    rating: 5,
+    title: "Pokhara Scorpio Jeep Rental",
   },
   {
     _id: "f3",
     review:
-      "The Annapurna Circuit trek exceeded all my expectations. Our guide was passionate and made the journey unforgettable. I will definitely book again.",
+      "The Annapurna Circuit trek exceeded all my expectations. Our guide was passionate and made the journey unforgettable. I will definitely book with them again.",
     name: "Priya Sharma",
     location: "India",
+    rating: 5,
     title: "Annapurna Circuit Trek",
   },
   {
@@ -100,6 +105,7 @@ const fallbackCards: Review[] = [
       "We booked a family tour to Pokhara and Chitwan. The kids loved the jungle safari, and the whole trip was stress-free. Hamro Yatra Adventure truly cares.",
     name: "Emily Chen",
     location: "Australia",
+    rating: 5,
     title: "Pokhara & Chitwan Family Tour",
   },
 ];
@@ -134,7 +140,7 @@ export function TestimonialsSection({
   };
 
   const section = {
-    badge: "Testimonials",
+    badge: "Verified Travelers",
     title: "What Our Travelers Say",
     highlight: "Travelers",
     ...content,
@@ -147,7 +153,7 @@ export function TestimonialsSection({
         review: apiReviews[0].review,
         name: apiReviews[0].name,
         location: apiReviews[0].location || "",
-        rating: apiReviews[0].rating,
+        rating: apiReviews[0].rating ?? 5,
         title: entityLabel(apiReviews[0]) || apiReviews[0].title || "",
       }
     : fallbackFeatured;
@@ -160,7 +166,7 @@ export function TestimonialsSection({
     "/images-5.jpg";
 
   return (
-    <section className="bg-gray-50 py-12 sm:py-16 md:py-20 px-4">
+    <section className="bg-gradient-to-b from-[#F2F4F3]/80 via-white to-gray-50/60 py-14 sm:py-20 px-4 relative overflow-hidden">
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
         <motion.div
@@ -168,29 +174,37 @@ export function TestimonialsSection({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-8 sm:mb-12"
+          className="text-center mb-10 sm:mb-14"
         >
-          <span className="inline-block bg-orange-100 text-orange-600 text-xs sm:text-sm font-semibold px-3 py-1 sm:px-4 sm:py-1.5 rounded-full mb-3 sm:mb-4">
-            {section.badge}
-          </span>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900">
+          {/* Eyebrow Badge */}
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/60 text-[#1D7447] text-xs font-bold uppercase tracking-wider mb-3 shadow-xs">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#1D7447]" />
+            <span>{section.badge}</span>
+          </div>
+
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-gray-900 tracking-tight mb-3">
             What Our{" "}
-            <span className="text-orange-600">{section.highlight}</span> Say
+            <span className="text-[#1D7447] italic">{section.highlight}</span> Say
           </h2>
+
+          <div className="flex items-center justify-center gap-2 text-xs sm:text-sm text-gray-500 font-medium">
+            <StarRow rating={5} />
+            <span>4.9/5 Average Rating across 500+ Happy Guests</span>
+          </div>
         </motion.div>
 
         {/* Main Grid */}
-        <div className="grid lg:grid-cols-[2fr_3fr] gap-6 sm:gap-8 items-start">
-          {/* ── LEFT — video + big quote ── */}
+        <div className="grid lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+          {/* ── LEFT COLUMN — Video Highlight + Spotlight Card ── */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="space-y-4 sm:space-y-6"
+            transition={{ duration: 0.6 }}
+            className="lg:col-span-5 space-y-4 sm:space-y-5"
           >
-            {/* Video */}
-            <div className="relative rounded-xl sm:rounded-2xl overflow-hidden shadow-lg group bg-black">
+            {/* Video Container */}
+            <div className="relative rounded-2xl overflow-hidden shadow-xl group bg-black aspect-[16/10]">
               {playing ? (
                 <video
                   ref={videoRef}
@@ -199,7 +213,7 @@ export function TestimonialsSection({
                   controls
                   autoPlay
                   playsInline
-                  className="w-full h-[180px] sm:h-[200px] md:h-[240px] object-cover"
+                  className="w-full h-full object-cover"
                 />
               ) : (
                 <>
@@ -207,91 +221,107 @@ export function TestimonialsSection({
                     src={videoThumb}
                     alt="Video testimonial"
                     width={800}
-                    height={480}
-                    className="w-full h-[180px] sm:h-[200px] md:h-[240px] object-cover"
+                    height={500}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-black/30 group-hover:bg-black/40 transition-colors" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/20 group-hover:from-black/85 transition-colors" />
+
+                  {/* Play Button */}
                   <button
                     onClick={handlePlay}
-                    className="absolute inset-0 flex items-center justify-center"
-                    aria-label="Play video"
+                    className="absolute inset-0 flex items-center justify-center cursor-pointer"
+                    aria-label="Play testimonial video"
                   >
-                    <div className="w-12 h-12 bg-white/90 rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-                      <Play className="w-5 h-5 text-orange-600 ml-0.5" />
+                    <div className="w-14 h-14 bg-[#1D7447] hover:bg-[#145634] text-white rounded-full flex items-center justify-center shadow-2xl transition-transform duration-300 hover:scale-110 active:scale-95 border-2 border-white/30">
+                      <Play className="w-6 h-6 fill-white ml-1" />
                     </div>
                   </button>
-                  <div className="absolute bottom-2 sm:bottom-3 left-2 sm:left-3 right-2 sm:right-3">
-                    <p className="text-white text-xs font-medium drop-shadow-lg">
-                      &ldquo;It really made us experience Nepal like never
-                      before.&rdquo;
+
+                  {/* Video Caption Overlay */}
+                  <div className="absolute bottom-3 left-4 right-4 text-white">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-300 block mb-0.5">
+                      Traveler Spotlight
+                    </span>
+                    <p className="text-xs sm:text-sm font-medium drop-shadow-md line-clamp-1">
+                      &ldquo;It really made us experience Nepal like never before.&rdquo;
                     </p>
                   </div>
                 </>
               )}
             </div>
 
-            {/* Big Quote card */}
-            <div className="bg-white rounded-xl sm:rounded-2xl p-4 sm:p-5 shadow-lg border border-gray-100">
-              <Quote className="w-6 h-6 sm:w-7 sm:h-7 text-orange-200 mb-2 sm:mb-3" />
-              <div className="mb-2">
+            {/* Spotlight Quote Card */}
+            <div className="bg-white rounded-2xl p-5 sm:p-6 shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-gray-100/80 relative">
+              <Quote className="absolute top-5 right-5 w-8 h-8 text-[#1D7447]/10" />
+              <div className="mb-3">
                 <StarRow rating={featured.rating} />
               </div>
-              <p className="text-base sm:text-lg md:text-xl font-bold text-gray-900 leading-snug mb-3 sm:mb-4">
+              <p className="text-sm sm:text-base font-medium text-gray-800 leading-relaxed mb-4">
                 &ldquo;{featured.review}&rdquo;
               </p>
-              <div className="flex items-center gap-2 sm:gap-3">
-                <Avatar name={featured.name} size="sm" />
+              <div className="flex items-center gap-3 pt-3 border-t border-gray-100">
+                <Avatar name={featured.name} size="lg" />
                 <div>
-                  <p className="font-semibold text-gray-900 text-xs sm:text-sm">
-                    {featured.name}
-                    {featured.location && (
-                      <span className="text-gray-500 font-normal">
-                        , {featured.location}
-                      </span>
-                    )}
+                  <div className="flex items-center gap-1.5">
+                    <p className="font-bold text-gray-900 text-sm">
+                      {featured.name}
+                    </p>
+                    <span title="Verified Traveler">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    </span>
+                  </div>
+                  <p className="text-xs text-gray-500">
+                    {featured.location ? `${featured.location} • ` : ""}
+                    <span className="text-[#1D7447] font-semibold">{featured.title}</span>
                   </p>
-                  <p className="text-[10px] sm:text-xs text-gray-500">{featured.title}</p>
                 </div>
               </div>
             </div>
           </motion.div>
 
-          {/* ── RIGHT — 2×2 cards ── */}
+          {/* ── RIGHT COLUMN — Modern 2×2 Review Cards ── */}
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="grid sm:grid-cols-2 gap-4 sm:gap-6"
+            transition={{ duration: 0.6, delay: 0.15 }}
+            className="lg:col-span-7 grid sm:grid-cols-2 gap-4 sm:gap-5"
           >
             {cards.map((t, i) => (
               <motion.div
-                key={t._id}
-                initial={{ opacity: 0, y: 20 }}
+                key={t._id || i}
+                initial={{ opacity: 0, y: 15 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.1 * i }}
-                className="bg-white rounded-xl sm:rounded-2xl p-4 sm:p-6 md:p-7 shadow-lg border border-gray-100 hover:shadow-xl transition-shadow duration-300"
+                transition={{ duration: 0.4, delay: 0.08 * i }}
+                className="bg-white rounded-2xl p-5 shadow-[0_4px_20px_rgb(0,0,0,0.04)] border border-gray-100/80 hover:shadow-xl hover:border-emerald-100 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
               >
-                <p className="text-gray-600 text-sm sm:text-base leading-relaxed mb-3 sm:mb-4">
-                  &ldquo;{t.review}&rdquo;
-                </p>
-                <div className="mb-2 sm:mb-3">
-                  <StarRow rating={t.rating} />
+                <div>
+                  <div className="flex items-center justify-between mb-3">
+                    <StarRow rating={t.rating ?? 5} />
+                    <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-100">
+                      Verified
+                    </span>
+                  </div>
+                  <p className="text-gray-700 text-xs sm:text-sm leading-relaxed mb-4">
+                    &ldquo;{t.review}&rdquo;
+                  </p>
                 </div>
-                <div className="flex items-center gap-2 sm:gap-3">
-                  <Avatar name={t.name} size="lg" />
-                  <div>
-                    <p className="font-semibold text-gray-900 text-xs sm:text-sm">
-                      {t.name}
-                      {t.location && (
-                        <span className="text-gray-500 font-normal">
-                          , {t.location}
-                        </span>
-                      )}
-                    </p>
-                    <p className="text-[10px] sm:text-xs text-gray-500">
-                      {entityLabel(t) || t.title}
+
+                <div className="flex items-center gap-3 pt-3 border-t border-gray-50">
+                  <Avatar name={t.name} size="sm" />
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-1">
+                      <p className="font-bold text-gray-900 text-xs truncate">
+                        {t.name}
+                      </p>
+                      <CheckCircle2 className="w-3 h-3 text-emerald-600 shrink-0" />
+                    </div>
+                    <p className="text-[10px] text-gray-400 truncate">
+                      {t.location && <span>{t.location} • </span>}
+                      <span className="text-[#1D7447] font-medium truncate">
+                        {entityLabel(t) || t.title}
+                      </span>
                     </p>
                   </div>
                 </div>

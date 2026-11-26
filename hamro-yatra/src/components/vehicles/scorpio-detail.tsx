@@ -258,7 +258,7 @@ export default function ScorpioDetail({
       <>
       {/* Title + rating */}
       <div>
-        <h1 className="text-2xl md:text-3xl font-bold text-[#E67E23] leading-snug">
+        <h1 className="text-2xl md:text-3xl font-serif font-bold text-gray-900 leading-snug">
           {destinationTitle ??
             "Scorpio Rent in Pokhara | Scorpio Jeep Rental Hire Prices in Pokhara"}
         </h1>
@@ -353,7 +353,7 @@ export default function ScorpioDetail({
               {fleet.map((item) => (
                 <div
                   key={item.name}
-                  className="group flex flex-col rounded-xl border border-gray-200 overflow-hidden hover:border-orange-300 hover:shadow-md transition-all"
+                  className="group flex flex-col rounded-xl border border-gray-200 overflow-hidden hover:border-emerald-300 hover:shadow-md transition-all"
                 >
                   <div className="relative h-44 bg-gray-50 overflow-hidden">
                     <Image
@@ -424,8 +424,8 @@ export default function ScorpioDetail({
               key={item.title}
               className="p-4 rounded-xl bg-white/70 hover:bg-white transition-colors"
             >
-              <span className="w-7 h-7 rounded-full bg-orange-100 flex items-center justify-center mb-3">
-                <Check className="w-4 h-4 text-orange-600" />
+              <span className="w-7 h-7 rounded-full bg-emerald-100 flex items-center justify-center mb-3">
+                <Check className="w-4 h-4 text-[#1D7447]" />
               </span>
               <h3 className="font-semibold text-gray-800 mb-1.5 text-xl">
                 {item.title}
@@ -439,14 +439,14 @@ export default function ScorpioDetail({
         <ul className="space-y-3">
           {goodToKnow.map((item) => (
             <li key={item} className="flex items-start gap-3">
-              <ShieldCheck className="w-5 h-5 text-orange-600 shrink-0 mt-0.5" />
+              <ShieldCheck className="w-5 h-5 text-[#1D7447] shrink-0 mt-0.5" />
               <span className="text-lg text-gray-700">{item}</span>
             </li>
           ))}
         </ul>
 
         {vehicle.faqs && vehicle.faqs.length > 0 && (
-          <div className="mt-8 bg-gradient-to-br from-orange-50/70 to-amber-50/40 border border-orange-200/70 rounded-2xl p-6 md:p-8">
+          <div className="mt-8 bg-gradient-to-br from-emerald-50/50 to-gray-50/50 border border-emerald-100 rounded-2xl p-6 md:p-8">
             <FaqSection
               title="Frequently Asked Questions"
               items={vehicle.faqs}
