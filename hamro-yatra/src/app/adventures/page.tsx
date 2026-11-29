@@ -15,17 +15,23 @@ import { breadcrumbJsonLd } from "@/lib/jsonld";
 export const revalidate = 3600;
 
 export const metadata = buildMetadata({
-  title: "Nepal Adventure 2026 🎉 Paragliding ₹7K | Bungee Jump ₹8K | Book Now",
+  title: "Nepal Adventure 2026 – Paragliding Pokhara & Kushma Bungee Jump Booking",
   description:
-    "Paragliding Pokhara ₹7K+ ✓ Kushma Bungee 228m ₹8K ✓ Couple Swing ₹13.5K ✓ Rafting, Zipline, Canyoning. Expert guides, safety certified, 26+ yrs. Instant tickets & transfers from Pokhara!",
+    "Book top adventure activities in Nepal! Kushma Bungee (228m), Pokhara Hemja Bungee (80m), Sarangkot Tandem Paragliding, Trishuli Rafting, and Ziplining. Best 2026 prices, certified safety & instant WhatsApp booking.",
   path: "/adventures",
   keywords: [
     "adventure activities Nepal",
     "adventure sports Nepal 2026",
     "paragliding Pokhara",
-    "paragliding Pokhara price",
+    "paragliding in Pokhara price 2026",
+    "Sarangkot paragliding Pokhara booking",
     "bungee jumping Nepal",
-    "bungee jumping Nepal Kushma",
+    "bungee jumping in Pokhara",
+    "Pokhara bungee jumping price",
+    "Kushma bungee jump price 2026",
+    "The Cliff Nepal Kushma bungee",
+    "Hemja Pokhara tower bungee 80m",
+    "couple swing Nepal",
     "white water rafting Nepal",
     "ziplining Nepal",
     "kayaking Nepal",

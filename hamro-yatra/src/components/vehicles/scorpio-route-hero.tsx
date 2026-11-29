@@ -47,7 +47,11 @@ export function ScorpioRouteHero({
 
       <div className="mt-6">
         <div className="mb-6">
-          <VehicleEnquiryBox vehicleName={vehicleName} vehicleId={vehicleId} />
+          <VehicleEnquiryBox
+            vehicleName={vehicleName}
+            vehicleId={vehicleId}
+            routeName={route.route}
+          />
         </div>
 
         <div className="lg:hidden relative h-64 md:h-[400px] mb-6 rounded-2xl overflow-hidden shadow-lg">

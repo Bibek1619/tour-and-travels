@@ -22,7 +22,11 @@ export default function WhatsappClickListener() {
         (href.includes("9856006671") && (href.startsWith("https://") || href.startsWith("http://")));
 
       if (isWhatsAppLink) {
-        // Derive clean descriptive label
+        // Derive clean descriptive label - prioritize explicit data attribute
+        const explicitLabel =
+          anchor.getAttribute("data-whatsapp-label") ||
+          anchor.closest("[data-whatsapp-label]")?.getAttribute("data-whatsapp-label");
+
         const buttonText =
           anchor.getAttribute("aria-label") ||
           anchor.getAttribute("title") ||
@@ -30,10 +34,10 @@ export default function WhatsappClickListener() {
           "";
 
         let label = "WhatsApp Link";
-        if (buttonText) {
+        if (explicitLabel) {
+          label = explicitLabel;
+        } else if (buttonText) {
           label = buttonText.slice(0, 80);
-        } else if (anchor.closest("[data-whatsapp-label]")) {
-          label = anchor.closest("[data-whatsapp-label]")?.getAttribute("data-whatsapp-label") || "WhatsApp Link";
         } else if (anchor.classList.contains("fixed") || anchor.closest(".fixed")) {
           label = "Floating WhatsApp Button";
         } else {

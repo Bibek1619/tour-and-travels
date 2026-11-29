@@ -463,6 +463,7 @@ export default function ScorpioDetail({
         href="https://wa.me/9779856006671"
         target="_blank"
         rel="noopener noreferrer"
+        data-whatsapp-label="Floating WhatsApp: Scorpio Detail"
         className="fixed left-4 bottom-4 z-50 group"
       >
         <Image src="/whatapplogo.webp" alt="WhatsApp" width={48} height={48} className="w-12 h-12" />

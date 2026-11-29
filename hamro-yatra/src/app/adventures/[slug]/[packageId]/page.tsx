@@ -50,6 +50,100 @@ export async function generateMetadata({
   const pkg = await getPackage(slug, packageId);
   if (!pkg) return { title: "Package Not Found" };
   const category = await getAdventureCategory(slug);
+
+  const pkgNameLower = (pkg.name || "").toLowerCase();
+  const pkgSlugLower = (pkg.slug || "").toLowerCase();
+
+  // 1. Kushma Bungee Jump (The Cliff Nepal)
+  if (
+    slug === "bungee" &&
+    (pkgSlugLower.includes("kushma") || pkgNameLower.includes("kushma"))
+  ) {
+    return buildMetadata({
+      title: "Kushma Bungee Jump 228m Price 2026 & Booking | The Cliff Nepal | Hamro Yatra",
+      description:
+        "Book Kushma Bungee Jump (228m) at The Cliff Nepal – world's 2nd highest cliff jump! Official rates NPR 8,000 solo & couple swing options, Pokhara transfers & GoPro video. Instant WhatsApp booking.",
+      path: `/adventures/${slug}/${packageId}`,
+      keywords: [
+        "kushma bungee jump price 2026",
+        "kushma bungee jump",
+        "the cliff nepal kushma",
+        "world second highest bungee jump",
+        "kushma 228m bungee",
+        "kushma cliff jump tickets",
+        "couple swing nepal kushma",
+        "kushma bungee cost for foreigners",
+        "kushma bungee day trip from pokhara",
+        "kushma parbat bungee jumping",
+        "highest bungee jump in nepal",
+        "bungee jumping in nepal",
+        "the cliff nepal resort booking",
+        "kushma bungee jump booking whatsapp",
+      ],
+      images: pkg.images || [],
+    });
+  }
+
+  // 2. Pokhara Tower Bungee Jump (Hemja 80m HighGround)
+  if (
+    slug === "bungee" &&
+    (pkgSlugLower.includes("pokhara") ||
+      pkgNameLower.includes("pokhara") ||
+      pkgNameLower.includes("hemja"))
+  ) {
+    return buildMetadata({
+      title: "Pokhara Bungee Jumping Price 2026 (Hemja 80m Water Touch) | Hamro Yatra",
+      description:
+        "Experience Pokhara Tower Bungee Jump (80m) at Hemja with thrilling water touch! Just 20 mins from Lakeside. Official rates NPR 5,000, certified safety, video packages & easy WhatsApp booking.",
+      path: `/adventures/${slug}/${packageId}`,
+      keywords: [
+        "pokhara bungee jumping price",
+        "hemja pokhara bungee jump",
+        "pokhara tower bungee jump 80m",
+        "water touch bungee pokhara",
+        "highground adventures pokhara bungee",
+        "bungee jumping in pokhara lakeside",
+        "pokhara bungee booking whatsapp",
+        "bungee jumping cost in pokhara",
+        "safest bungee jumping pokhara",
+        "pokhara bungee jump price 2026",
+        "bungee jumping nepal pokhara",
+      ],
+      images: pkg.images || [],
+    });
+  }
+
+  // 3. Pokhara Tandem Paragliding (Sarangkot)
+  if (
+    slug === "paragliding" ||
+    pkg.category === "paragliding" ||
+    pkgSlugLower.includes("paragliding") ||
+    pkgNameLower.includes("paragliding")
+  ) {
+    return buildMetadata({
+      title: "Pokhara Paragliding Tandem Flight Price 2026 | Sarangkot Launch | Hamro Yatra",
+      description:
+        "Book tandem paragliding in Pokhara from Sarangkot over Fewa Lake with panoramic Annapurna views! Official 2026 price NPR 8,500, certified APPI pilots, GoPro photo/video & hotel transfers.",
+      path: `/adventures/${slug}/${packageId}`,
+      keywords: [
+        "pokhara paragliding tandem flight",
+        "paragliding in pokhara price 2026",
+        "sarangkot paragliding pokhara booking",
+        "tandem paragliding pokhara cost",
+        "paragliding over fewa lake pokhara",
+        "best paragliding in pokhara",
+        "pokhara paragliding flight time",
+        "pokhara paragliding photo video price",
+        "safest paragliding pokhara nepal",
+        "sarangkot to lake landing paragliding",
+        "paragliding cost in pokhara for foreigners",
+        "pokhara paragliding whatsapp booking",
+        "annapurna paragliding pokhara",
+      ],
+      images: pkg.images || [],
+    });
+  }
+
   const description =
     pkg.shortDescription ||
     `${pkg.name} - ${pkg.duration || ""} in ${pkg.location || "Nepal"}. Price NPR ${pkg.price}. Book with Hamro Yatra Adventure.`;

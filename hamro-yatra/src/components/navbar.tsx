@@ -58,12 +58,6 @@ const moreItems = [
     desc: "Lakeside Pokhara office & support",
     icon: Mail,
   },
-  {
-    href: "/adventures",
-    title: "Adventures",
-    desc: "Paragliding, Bungee & Rafting",
-    icon: Zap,
-  },
 ];
 
 export function Navbar({ overlay }: { overlay?: boolean } = {}) {
@@ -313,7 +307,23 @@ export function Navbar({ overlay }: { overlay?: boolean } = {}) {
               Trek Packages
             </Link>
 
-            {/* 5. More (Dropdown with About Us, Blog, Contact, Adventures) */}
+            {/* 5. Adventures */}
+            <Link
+              href="/adventures"
+              className={`
+                px-3.5 py-1.5 rounded-full transition-all duration-200
+                text-[11px] xl:text-xs font-bold tracking-wider uppercase whitespace-nowrap
+                ${
+                  pathname.startsWith("/adventures")
+                    ? "bg-white text-[#1D7447] shadow-sm"
+                    : "text-white/90 hover:text-white hover:bg-white/10"
+                }
+              `}
+            >
+              Adventures
+            </Link>
+
+            {/* 6. More (Dropdown with About Us, Blog, Contact) */}
             <div
               className="relative"
               onMouseEnter={() => setMoreDropdownOpen(true)}
@@ -327,7 +337,6 @@ export function Navbar({ overlay }: { overlay?: boolean } = {}) {
                     pathname === "/about" ||
                     pathname.startsWith("/blog") ||
                     pathname === "/contact" ||
-                    pathname.startsWith("/adventures") ||
                     moreDropdownOpen
                       ? "bg-white text-[#1D7447] shadow-sm"
                       : "text-white/90 hover:text-white hover:bg-white/10"
@@ -566,7 +575,23 @@ export function Navbar({ overlay }: { overlay?: boolean } = {}) {
                   )}
                 </Link>
 
-                {/* 5. More (About, Blog, Contact, Adventures) */}
+                {/* 5. Adventures */}
+                <Link
+                  href="/adventures"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider transition-colors ${
+                    pathname.startsWith("/adventures")
+                      ? "bg-emerald-50 text-[#1D7447]"
+                      : "text-gray-700 hover:bg-gray-50"
+                  }`}
+                >
+                  <span>Adventures</span>
+                  {pathname.startsWith("/adventures") && (
+                    <div className="w-1.5 h-1.5 rounded-full bg-[#1D7447]" />
+                  )}
+                </Link>
+
+                {/* 6. More (About, Blog, Contact) */}
                 <div>
                   <button
                     onClick={() => setMobileMoreExpanded(!mobileMoreExpanded)}

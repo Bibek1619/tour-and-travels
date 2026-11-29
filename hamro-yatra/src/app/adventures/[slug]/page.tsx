@@ -13,6 +13,8 @@ import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import { getAdventureCategories, getAdventureCategory } from "@/lib/adventure-categories";
 import { buildMetadata } from "@/lib/seo";
+import JsonLd from "@/components/json-ld";
+import { breadcrumbJsonLd } from "@/lib/jsonld";
 
 export const revalidate = 3600;
 
@@ -32,22 +34,29 @@ export async function generateMetadata({
   // Custom compelling metadata for high-value categories
   if (slug === "bungee") {
     return buildMetadata({
-      title: "Kushma Bungee Jump ₹8K | Nepal's Highest 228m Cliff Jump Tickets",
-      description: "Book Kushma Bungee ₹8,000! Nepal's highest 228m jump. ✓ Couple swing ₹13,500 ✓ Same-day repeat 50% OFF ✓ Video package ₹1,500 ✓ Pokhara transfer ₹1K. Instant tickets! Weight: 45-100kg. Book NOW!",
+      title: "Bungee Jumping in Nepal – Kushma (228m) & Pokhara (80m) | Prices & Booking 2026",
+      description: "Experience Nepal's best bungee jumps! Kushma The Cliff (228m world's 2nd highest) & Pokhara Hemja (80m water touch tower). Official 2026 rates, tandem swing, Pokhara transfer & instant WhatsApp booking.",
       path: `/adventures/${slug}`,
       keywords: [
         "bungee jumping Nepal",
-        "kushma bungee jump price",
-        "cliff Nepal jump tickets",
-        "book couple swing in Nepal",
-        "kushma sky gliding",
+        "bungee jumping in Pokhara",
+        "Pokhara bungee jumping price",
+        "Kushma bungee jump price 2026",
+        "The Cliff Nepal Kushma",
+        "world second highest bungee Kushma 228m",
+        "Hemja Pokhara bungee jump",
+        "water touch bungee Pokhara",
+        "HighGround bungee Pokhara",
         "bungee jumping Nepal Kushma",
-        "Nepal highest bungee",
+        "bungee jumping in Nepal cost",
+        "couple swing Kushma Nepal",
         "tandem swing Nepal",
+        "Kushma vs Pokhara bungee",
         "bungee jump booking Nepal",
-        "couple bungee swing Nepal",
+        "bungee jumping in Pokhara booking WhatsApp",
         "extreme adventures Nepal 2026",
-        "Kushma bungee cost",
+        "Kushma suspension bridge bungee",
+        "Pokhara tower bungee jump 80m",
       ],
       images: [category.image],
     });
@@ -55,17 +64,26 @@ export async function generateMetadata({
   
   if (slug === "paragliding") {
     return buildMetadata({
-      title: "Paragliding Pokhara ₹7000+ | Best Price Tandem Flight Booking",
-      description: "₹7000+ Paragliding in Pokhara with lake & mountain views! Tandem flights, professional pilots, GoPro videos. Book NOW & fly above Fewa Lake. ✓ Safety certified ✓ 26+ years ✓ Best rates",
+      title: "Paragliding in Pokhara Price 2026 – Sarangkot Tandem Flight Booking | Hamro Yatra",
+      description: "Book tandem paragliding in Pokhara from Sarangkot over Fewa Lake with certified pilots! Official 2026 rates (NPR 7,000+), GoPro photo/video, hotel transfer & 26+ yrs experience. Instant WhatsApp booking.",
       path: `/adventures/${slug}`,
       keywords: [
         "paragliding Pokhara",
-        "paragliding Pokhara price",
-        "paragliding cost Pokhara",
+        "paragliding in Pokhara price 2026",
+        "Sarangkot paragliding Pokhara booking",
+        "paragliding cost in Pokhara",
         "tandem paragliding Nepal",
-        "Pokhara paragliding booking",
-        "best paragliding Pokhara",
-        "Fewa Lake paragliding",
+        "Pokhara paragliding flight duration",
+        "Pokhara paragliding photo video price",
+        "best paragliding company in Pokhara",
+        "safest paragliding in Pokhara",
+        "Fewa Lake paragliding landing",
+        "tandem flight Pokhara Sarangkot",
+        "paragliding in Nepal Pokhara",
+        "Annapurna paragliding Pokhara",
+        "paragliding cost Pokhara for foreigners",
+        "Pokhara paragliding WhatsApp booking",
+        "paragliding Pokhara 2026 rates",
       ],
       images: [category.image],
     });
@@ -123,6 +141,13 @@ export default async function AdventureDetailPage({
 
   return (
     <div className="min-h-screen bg-gray-50">
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", url: "/" },
+          { name: "Adventures", url: "/adventures" },
+          { name: category.name, url: `/adventures/${slug}` },
+        ])}
+      />
       <Navbar />
 
       {/* Compact Header */}
@@ -140,10 +165,25 @@ export default async function AdventureDetailPage({
               <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-2">
                 {category.name}
               </h1>
-              <p className="text-gray-600">
+              <p className="text-gray-600 font-medium">
                 {adventures.length} {adventures.length === 1 ? "Package" : "Packages"}{" "}
                 Available
               </p>
+              {slug === "bungee" && (
+                <p className="mt-3 text-sm text-gray-600 max-w-3xl leading-relaxed">
+                  Looking for the ultimate adrenaline rush? Explore top-rated bungee jumping in Nepal! Choose between the world&apos;s second-highest cliff jump at <strong>Kushma (228m)</strong> over the Kali Gandaki gorge or the iconic <strong>Pokhara Hemja tower bungee (80m)</strong> featuring a refreshing water touch. Official 2026 rates, tandem swing options, and Pokhara hotel transfers available.
+                </p>
+              )}
+              {slug === "paragliding" && (
+                <p className="mt-3 text-sm text-gray-600 max-w-3xl leading-relaxed">
+                  Experience world-class tandem paragliding in Pokhara! Launch from <strong>Sarangkot (1,592m)</strong>, glide gracefully over scenic Fewa Lake, and enjoy breathtaking panoramic views of the Annapurna Himalayan range. Complete with certified APPI pilots, GoPro photo/video packages, and roundtrip Lakeside hotel transfers.
+                </p>
+              )}
+              {slug !== "bungee" && slug !== "paragliding" && category.description && (
+                <p className="mt-3 text-sm text-gray-600 max-w-3xl leading-relaxed">
+                  {category.description}
+                </p>
+              )}
             </div>
           </div>
         </div>

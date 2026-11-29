@@ -259,6 +259,7 @@ export function BestTrip({
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-whatsapp-label="Best Trip WhatsApp CTA"
                   className="inline-flex items-center justify-center gap-2 border-2 border-green-600 text-green-700 px-6 py-3 text-sm font-semibold transition-all hover:bg-green-50"
                 >
                   <MessageCircle className="h-4 w-4" />

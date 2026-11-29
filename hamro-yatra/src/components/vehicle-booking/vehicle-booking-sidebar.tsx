@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Phone, Mail, CalendarDays, Send } from "lucide-react";
+import { Phone, Mail, CalendarDays, Send, MessageCircle } from "lucide-react";
 import VehicleBookingModal from "@/components/vehicle-booking/vehicle-booking-modal";
 
 interface VehicleBookingSidebarProps {
@@ -14,6 +14,11 @@ export default function VehicleBookingSidebar({
   vehicleId,
 }: VehicleBookingSidebarProps) {
   const [modal, setModal] = useState<"booking" | "enquiry" | null>(null);
+
+  const whatsappMessage = encodeURIComponent(
+    `Hi! I would like to inquire about booking ${vehicleName || "a vehicle"} with driver.`
+  );
+  const whatsappLabel = `Vehicle Booking Sidebar: ${vehicleName || "Vehicle"}`;
 
   return (
     <aside className="lg:sticky lg:top-24">
@@ -39,6 +44,16 @@ export default function VehicleBookingSidebar({
             <Send className="w-4 h-4" />
             Make Enquiry
           </button>
+          <a
+            href={`https://wa.me/9779856006671?text=${whatsappMessage}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-whatsapp-label={whatsappLabel}
+            className="w-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20ba59] text-white text-sm font-bold py-2.5 rounded-lg transition-all shadow-md shadow-green-600/20 active:scale-95 cursor-pointer"
+          >
+            <MessageCircle className="w-4 h-4 fill-white/20" />
+            Message on WhatsApp
+          </a>
 
           <div className="space-y-2.5 text-sm pt-3 border-t border-gray-100">
             <a
